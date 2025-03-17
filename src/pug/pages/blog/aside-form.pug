@@ -1,0 +1,25 @@
+.form.aside-form.aside-form_fix.js-subscribe-aside
+    form(action="/" method="post")
+        p.text.aside-form__title <!--noindex-->Подать заявку в CyberStage<!--/noindex-->
+        .form__item.aside-form__item
+            input#aside-form__user-name.form__input.form__input_small.form__input_white(type="text" name="user_name" required)
+            label.form__label.form__label_for-small(for="aside-form__user-name") ФИО*
+            span.form__border.form__border_for-white
+        .form__item.aside-form__item
+            input#aside-form__user-mail.form__input.form__input_small.form__input_white(type="email" name="user_mail" required)
+            label.form__label.form__label_for-small(for="aside-form__user-mail") Email*
+            span.form__border.form__border_for-white
+        .form__item.aside-form__item
+            input#aside-form__user-phone.form__input.form__input_small.form__input_white.js-phone-input(type="tel" name="user_phone" required)
+            label.form__label.form__label_for-small(for="aside-form__user-phone") Телефон*
+            span.form__border.form__border_for-white
+        .form__item.form__item-checkbox
+            label.form__label-checkbox
+                input.form__checkbox.visually-hidden(type="checkbox" name="personal_mailing" required)
+                span.form__fake-checked.form__fake-checked_orange
+                span.form__checkbox-text.form__checkbox-text_black.aside-form__checkbox-text <!--noindex-->Я даю <a href="/about_company/information/legal/">согласие на обработку персональных данных</a>, на условия <a href="/about_company/information/legal/">Политики по обработке персональных данных</a>, а также на получение информационных материалов и рассылок.<!--/noindex-->
+        .form__item.form__item-submit.aside-form__item-submit
+            button.btn.btn_orange.aside-form__btn-submit(type="submit") Оставить заявку
+    .aside-form__success.hidden
+        p.text.aside-form__title.aside-form__success-title(role="heading" aria-level="2") <!--noindex-->Спасибо, заявка получена<!--/noindex-->
+        p.text.text_small <!--noindex-->Мы свяжемся с вами в течение двух дней по вашему запросу.<!--/noindex-->

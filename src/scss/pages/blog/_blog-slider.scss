@@ -1,0 +1,10 @@
+.blog-slider {
+	.articles__item {
+		margin: 0;
+	}
+	@include mobile {
+		.products-advantages__pagination {
+			display: flex;
+		}
+	}
+}

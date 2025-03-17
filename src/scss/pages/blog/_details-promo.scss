@@ -1,0 +1,33 @@
+.details-promo {
+	background: #eee;
+	@include laptop {
+		padding-top: rem(156px);
+	}
+	@include mobile {
+		padding-top: rem(150px);
+	}
+}
+.details-promo__wrapper {
+}
+.details-promo__date {
+	margin-bottom: rem(8px);
+}
+.details-promo__title {
+	max-width: rem(712px);
+	color: var(--color-grey-90);
+	margin-bottom: rem(40px);
+	@include laptop {
+		margin-bottom: rem(24px);
+	}
+}
+.details-promo__img {
+	max-width: rem(920px);
+	border-radius: 10px;
+	@include laptop {
+		border-radius: 5px;
+		max-width: rem(472px);
+	}
+	@include mobile {
+		max-width: rem(328px);
+	}
+}

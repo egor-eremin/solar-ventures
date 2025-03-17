@@ -1,0 +1,42 @@
+section.section.blog-slider
+    .wrapper.blog-slider__container
+        .title-header.experts__title-header
+            p.title-h2_second(role="heading" aria-level="2") Еще больше о наших возможностях
+            p.text.title-header__subtitle
+                span (
+                | ДРУГИЕ СТАТЬИ CYBERSTAGE
+                span )
+        .pagination.pagination_static.blog-slider__pagination.products-advantages__pagination
+            button.pagination__arrow.pagination__arrow-prev.js-blog-slider__prev
+                +svg("arrow-slide-prev")(class="pagination__svg pagination__svg_orange")
+            button.pagination__arrow.pagination__arrow-next.js-blog-slider__next
+                +svg("arrow-slide-next")(class="pagination__svg pagination__svg_orange")
+        .blog-list.blog-slider_list.swiper.js-blog-slider
+            .blog-list__wrapper.blog-slider__wrapper.swiper-wrapper
+                .articles__item.swiper-slide.blog-slider__item
+                    img.articles__item-img(src=`${baseDir}images/article1.jpg`)
+                    a.articles__item-info
+                        .articles__item-header 
+                            p.text.articles__item-date 18.11.2024
+                            p.title-h3_second.articles__item-title Как стартапу в сфере ИБ попасть в СyberStage
+                        p.text.text_middle.link.link_arrow.link_arrow-big.articles__item-link
+                            +svg("arrow-slide-next")
+                            | Смотреть
+                .articles__item.swiper-slide.blog-slider__item
+                    img.articles__item-img(src=`${baseDir}images/article1.jpg`)
+                    a.articles__item-info
+                        .articles__item-header 
+                            p.text.articles__item-date 18.11.2024
+                            p.title-h3_second.articles__item-title Как стартапу в сфере ИБ попасть в СyberStage
+                        p.text.text_middle.link.link_arrow.link_arrow-big.articles__item-link
+                            +svg("arrow-slide-next")
+                            | Смотреть
+                .articles__item.swiper-slide.blog-slider__item
+                    img.articles__item-img(src=`${baseDir}images/article1.jpg`)
+                    a.articles__item-info
+                        .articles__item-header 
+                            p.text.articles__item-date 18.11.2024
+                            p.title-h3_second.articles__item-title Как стартапу в сфере ИБ попасть в СyberStage
+                        p.text.text_middle.link.link_arrow.link_arrow-big.articles__item-link
+                            +svg("arrow-slide-next")
+                            | Смотреть

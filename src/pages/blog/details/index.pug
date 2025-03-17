@@ -1,0 +1,26 @@
+extends ../../../pug/base
+
+append vars
+    - baseDir = '../../'
+    - title = ""
+    - meta.description = ""
+    - body.classList = "page__body-second"
+    - link.icon = `${baseDir}favicons/favicon.ico`
+    - link.iconSvg = `${baseDir}favicons/favicon.svg`
+    - link.appleTouchIcon = `${baseDir}favicons/180.png`
+    - link.manifest = `${baseDir}favicons/site.webmanifest`
+    - link.canonical = "https://cyberstage.rt-solar.ru/blog/details"
+    - currentPage = "blog"
+
+block body-start
+    header.page-header.page-header_orange-logo.no-button
+        +header-second
+        include ../../../pug/pages/blog/breadcrumbs
+        include ../../../pug/pages/blog/details-promo
+block content
+    include ../../../pug/pages/blog/blog-details
+    include ../../../pug/pages/blog/blog-slider
+
+block footer
+    include ../../../pug/blocks/footer-second
+

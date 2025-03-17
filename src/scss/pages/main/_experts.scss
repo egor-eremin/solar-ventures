@@ -59,12 +59,8 @@
 
 .experts__slider {
 	overflow: initial;
-	width: rem(1050px);
-	margin-left: rem(420px);
-
 	width: 73.75rem;
-	margin-left: 14.75rem;
-	margin-left: 30rem;
+	margin-left: rem(310px);
 	@include laptop {
 		width: rem(900px);
 		margin-left: rem(180px);
@@ -96,8 +92,7 @@
 	height: 36.9375rem;
 
 	&.swiper-slide-active {
-		width: rem(361px) !important;
-		width: 29.5rem !important;
+		width: rem(492px) !important;
 		.experts__avatar {
 			height: rem(483px);
 			height: 36.9375rem;
@@ -191,6 +186,7 @@
 	height: 100%;
 	object-fit: cover;
 	transition: 0.3s ease-out;
+	object-position: top;
 	@include mobile {
 		border-radius: 5px;
 	}

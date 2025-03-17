@@ -1,0 +1,6 @@
+.blog-promo {
+	padding-bottom: rem(80px);
+	@include mobile {
+		padding-bottom: rem(40px);
+	}
+}

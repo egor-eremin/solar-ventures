@@ -423,7 +423,7 @@ function initExpertsSlider() {
 
 		const expertsSwiper = new Swiper(".js-experts-slider", {
 			initialSlide: 3,
-			slidesPerView: 5,
+			slidesPerView: 4,
 			touchRatio: 0.5,
 			loop: true,
 			slidesPerGroup: 1,
@@ -689,113 +689,113 @@ function openBioExpert() {
 	});
 }
 
-setTimeout(() => {
-	let item = document.querySelector(".products-advantages__item3");
-	if (item) {
-		item.addEventListener("mouseenter", function () {
-			let circle = document.querySelector(
-				".products-advantages__icon-7_circle-1"
-			);
-			let circle2 = document.querySelector(
-				".products-advantages__icon-7_circle-2"
-			);
-			let circle3 = document.querySelector(
-				".products-advantages__icon-7_circle-3"
-			);
-			let radius1 = 1; // Начальный радиус для первого круга
-			let radius2 = 1; // Начальный радиус для второго круга
-			let radius3 = 1;
-			let isShrinking = true; // Флаг для изменения радиусов
-			let isAnimating = false;
+function advantagesCirclesAnimation() {
+	setTimeout(() => {
+		let item = document.querySelector(".products-advantages__item3");
+		if (item) {
+			item.addEventListener("mouseenter", function () {
+				let circle = document.querySelector(
+					".products-advantages__icon-7_circle-1"
+				);
+				let circle2 = document.querySelector(
+					".products-advantages__icon-7_circle-2"
+				);
+				let circle3 = document.querySelector(
+					".products-advantages__icon-7_circle-3"
+				);
+				let radius1 = 1; // Начальный радиус для первого круга
+				let radius2 = 1; // Начальный радиус для второго круга
+				let radius3 = 1;
+				let isShrinking = true; // Флаг для изменения радиусов
+				let isAnimating = false;
 
-			if (!isAnimating) {
-				isAnimating = true;
+				if (!isAnimating) {
+					isAnimating = true;
 
-				// Функция для плавного изменения радиуса первого круга
-				function updateRadius() {
-					if (isShrinking) {
-						if (radius1 > 0.5) {
-							radius1 -= 0.05;
-							circle.setAttribute("r", radius1);
+					// Функция для плавного изменения радиуса первого круга
+					function updateRadius() {
+						if (isShrinking) {
+							if (radius1 > 0.5) {
+								radius1 -= 0.05;
+								circle.setAttribute("r", radius1);
+							} else {
+								isShrinking = false;
+							}
 						} else {
-							isShrinking = false;
-						}
-					} else {
-						if (radius1 < 1) {
-							radius1 += 0.05;
-							circle.setAttribute("r", radius1);
-						} else {
-							isShrinking = true;
-						}
-					}
-				}
-
-				// Функция для плавного изменения радиуса второго круга
-				function updateRadius2() {
-					if (isShrinking) {
-						if (radius2 > 0.7) {
-							radius2 -= 0.07;
-							circle2.setAttribute("r", radius2);
-						} else {
-							isShrinking = false;
-						}
-					} else {
-						if (radius2 < 1) {
-							radius2 += 0.07;
-							circle2.setAttribute("r", radius2);
-						} else {
-							isShrinking = true;
+							if (radius1 < 1) {
+								radius1 += 0.05;
+								circle.setAttribute("r", radius1);
+							} else {
+								isShrinking = true;
+							}
 						}
 					}
-				}
 
-				function updateRadius3() {
-					if (isShrinking) {
-						if (radius3 > 0.8) {
-							radius3 -= 0.08;
-							circle3.setAttribute("r", radius3);
+					// Функция для плавного изменения радиуса второго круга
+					function updateRadius2() {
+						if (isShrinking) {
+							if (radius2 > 0.7) {
+								radius2 -= 0.07;
+								circle2.setAttribute("r", radius2);
+							} else {
+								isShrinking = false;
+							}
 						} else {
-							isShrinking = false;
-						}
-					} else {
-						if (radius3 < 1) {
-							radius3 += 0.08;
-							circle3.setAttribute("r", radius3);
-						} else {
-							isShrinking = true;
+							if (radius2 < 1) {
+								radius2 += 0.07;
+								circle2.setAttribute("r", radius2);
+							} else {
+								isShrinking = true;
+							}
 						}
 					}
+
+					function updateRadius3() {
+						if (isShrinking) {
+							if (radius3 > 0.8) {
+								radius3 -= 0.08;
+								circle3.setAttribute("r", radius3);
+							} else {
+								isShrinking = false;
+							}
+						} else {
+							if (radius3 < 1) {
+								radius3 += 0.08;
+								circle3.setAttribute("r", radius3);
+							} else {
+								isShrinking = true;
+							}
+						}
+					}
+
+					// Бесконечный интервал для плавного изменения радиусов
+					interval1 = setInterval(updateRadius, 50);
+					interval2 = setInterval(updateRadius2, 150); // Для второго круга
+					interval3 = setInterval(updateRadius3, 150);
 				}
+			});
 
-				// Бесконечный интервал для плавного изменения радиусов
-				interval1 = setInterval(updateRadius, 50);
-				interval2 = setInterval(updateRadius2, 150); // Для второго круга
-				interval3 = setInterval(updateRadius3, 150);
-			}
-		});
-
-		item.addEventListener("mouseleave", function () {
-			let circle = document.querySelector(
-				".products-advantages__icon-7_circle-1"
-			);
-			let circle2 = document.querySelector(
-				".products-advantages__icon-7_circle-2"
-			);
-			let circle3 = document.querySelector(
-				".products-advantages__icon-7_circle-3"
-			);
-			clearInterval(interval1); // Останавливаем анимацию первого круга
-			clearInterval(interval2); // Останавливаем анимацию второго круга
-			clearInterval(interval3);
-			circle.setAttribute("r", 1); // Восстанавливаем радиус первого круга
-			circle2.setAttribute("r", 1); // Восстанавливаем радиус второго круга
-			circle3.setAttribute("r", 1);
-			isAnimating = false;
-		});
-	} else {
-		console.log(".products-advantages__item3 не найден на странице");
-	}
-}, 200);
+			item.addEventListener("mouseleave", function () {
+				let circle = document.querySelector(
+					".products-advantages__icon-7_circle-1"
+				);
+				let circle2 = document.querySelector(
+					".products-advantages__icon-7_circle-2"
+				);
+				let circle3 = document.querySelector(
+					".products-advantages__icon-7_circle-3"
+				);
+				clearInterval(interval1); // Останавливаем анимацию первого круга
+				clearInterval(interval2); // Останавливаем анимацию второго круга
+				clearInterval(interval3);
+				circle.setAttribute("r", 1); // Восстанавливаем радиус первого круга
+				circle2.setAttribute("r", 1); // Восстанавливаем радиус второго круга
+				circle3.setAttribute("r", 1);
+				isAnimating = false;
+			});
+		}
+	}, 200);
+}
 
 function initPartnersSlider() {
 	if (document.querySelector(".partners") !== null) {
@@ -1117,6 +1117,98 @@ function caseSlider() {
 	});
 }
 
+function showArticles() {
+	const itemsContainer = document.querySelector(".articles__items");
+	const showMoreBtn = document.querySelector(".articles__btn");
+	const items = Array.from(document.querySelectorAll(".articles__item"));
+
+	let currentIndex = 0;
+	const itemsPerPage = 6;
+
+	if ((itemsContainer, showMoreBtn)) {
+		// Функция для отображения следующей порции элементов
+		function showItems() {
+			const nextItems = items.slice(
+				currentIndex,
+				currentIndex + itemsPerPage
+			);
+
+			nextItems.forEach((item) => {
+				item.style.display = "block"; // Показываем элемент
+				itemsContainer.appendChild(item); // Перемещаем его в контейнер
+			});
+
+			currentIndex += itemsPerPage;
+
+			// Если все элементы показаны, скрываем кнопку
+			if (currentIndex >= items.length) {
+				showMoreBtn.style.display = "none";
+			}
+		}
+
+		// Изначально скрываем все элементы
+		items.forEach((item) => (item.style.display = "none"));
+
+		// Показать первые 6 элементов
+		showItems();
+
+		// Обработчик клика по кнопке "Показать еще"
+		showMoreBtn.addEventListener("click", showItems);
+	}
+}
+
+function initBlogSlider() {
+	let slider = document.querySelector(".js-blog-slider");
+
+	if (slider !== null) {
+		let itemsWrapper = slider.querySelector(".blog-slider__wrapper");
+		let swiperItems = document.querySelectorAll(".blog-slider__item");
+		let pagination = document.querySelector(".blog-slider__pagination");
+
+		if (swiperItems.length >= 3) {
+			pagination.classList.remove("hidden");
+			itemsWrapper.classList.add("blog-slider__wrapper_slider-init");
+
+			if (swiperItems.length / 3 < 2) {
+				swiperItems.forEach((element) => {
+					const cloneElement = element.cloneNode(true);
+					itemsWrapper.appendChild(cloneElement);
+				});
+			}
+
+			swiperBlog = new Swiper(".js-blog-slider", {
+				loop: true,
+				speed: 1000,
+				slidesPerView: 3,
+				slidesPerGroup: 1,
+				spaceBetween: 24,
+				navigation: {
+					prevEl: ".js-blog-slider__prev",
+					nextEl: ".js-blog-slider__next",
+				},
+				keyboard: {
+					enabled: true,
+					onlyInViewport: true,
+				},
+				breakpoints: {
+					120: {
+						slidesPerView: 1,
+						spaceBetween: 16,
+					},
+					651: {
+						slidesPerView: 2,
+						spaceBetween: 16,
+					},
+					1025: {
+						slidesPerView: 3,
+						spaceBetween: 24,
+					},
+				},
+			});
+		}
+	}
+}
+
 document.addEventListener("DOMContentLoaded", () => {
 	addedMaskPhone();
 	validationForm();
@@ -1137,8 +1229,11 @@ document.addEventListener("DOMContentLoaded", () => {
 	initPartnersSlider();
 	//initHoverCaseItem();
 	//initHideShowCaseText();
+	advantagesCirclesAnimation();
 	cardsAnimation();
 	caseSlider();
+	showArticles();
+	initBlogSlider();
 });
 
 $.validator.addMethod(

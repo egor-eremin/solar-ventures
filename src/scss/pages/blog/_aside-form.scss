@@ -1,0 +1,100 @@
+.aside-form {
+	padding: rem(24px);
+	border: 1px solid var(--color-orange);
+
+	&_fix {
+		position: sticky;
+		top: rem(138px);
+
+		@include laptop {
+			position: static;
+		}
+	}
+
+	&_white {
+		border-color: var(--color-black-second);
+	}
+
+	@include laptop {
+		padding: rem(16px) rem(12px);
+	}
+
+	@include mobile {
+		padding: rem(16px);
+	}
+}
+
+.aside-form__title {
+	margin-bottom: rem(40px);
+	font-size: $font-size-text;
+	line-height: 120%;
+	&_dark {
+		color: var(--color-black-second);
+	}
+
+	@include laptop {
+		margin-bottom: rem(16px);
+		font-size: rem(18px);
+		line-height: 122%;
+	}
+
+	@include mobile {
+	}
+}
+
+.aside-form__submit {
+	min-width: auto;
+	border-radius: rem(18px);
+}
+
+.aside-form__item-email {
+	margin-bottom: rem(24px);
+}
+
+.aside-form__success-title {
+	margin-bottom: rem(24px);
+}
+
+.aside-form__checkbox-text {
+	font-size: rem(10px);
+	line-height: 120%;
+}
+
+.aside-form .form__fake-checked {
+	top: 0;
+}
+
+.aside-form__btn-submit {
+	max-width: rem(282px);
+	padding: rem(12px) rem(20px);
+	margin-top: rem(40px);
+	@include laptop {
+		width: 100%;
+		max-width: 100%;
+		margin-top: rem(16px);
+		padding: rem(7px) rem(14px);
+	}
+
+	@include mobile {
+	}
+}
+
+.aside-form_only-desktop {
+	@include laptop {
+		display: none;
+	}
+}
+
+.aside-form__item {
+	margin-bottom: rem(24px);
+
+	@include laptop {
+		margin-bottom: rem(16px);
+	}
+}
+
+.aside-form__item-submit {
+	@include mobile {
+		margin-top: 0;
+	}
+}
