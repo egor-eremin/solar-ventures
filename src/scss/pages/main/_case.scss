@@ -191,5 +191,10 @@
 		li:last-child {
 			margin-bottom: 0;
 		}
+		br {
+			@include laptop {
+				display: none;
+			}
+		}
 	}
 }

@@ -186,22 +186,6 @@
 	height: 100%;
 	object-fit: cover;
 	transition: 0.3s ease-out;
-	object-position: top;
-	@include mobile {
-		border-radius: 5px;
-	}
-}
-
-.experts__img {
-	opacity: 0;
-}
-
-.experts__item-title {
-	text-transform: uppercase;
-
-	@include laptop {
-		margin-bottom: rem(8px);
-	}
 }
 
 .experts__title-wrapper {
