@@ -3,6 +3,7 @@
 	background-size: cover;
 	position: relative;
 	overflow: hidden;
+	background: var(--color-violet);
 
 	&::before {
 		content: "";
@@ -51,17 +52,19 @@
 .promo__text {
 	color: var(--color-white);
 	text-align: center;
-	margin-bottom: rem(60px);
+	margin-bottom: rem(40px);
 
 	@include laptop {
 		font-size: $font-size-base;
 		line-height: $line-height-base;
-		margin-bottom: rem(24px);
+		margin-bottom: rem(32px);
 	}
 
 	@include mobile {
 		font-size: $font-size-base_laptop;
 		line-height: $line-height-base;
+		text-align: left;
+		margin-bottom: rem(24px);
 	}
 }
 
