@@ -377,6 +377,9 @@ function clearClassesForMobileMenu() {
 	const pageElement = document.querySelector(".page");
 
 	for (let menuLink of menuLinks) {
+		if (menuLink.closest(".js-submenu-toggle")) {
+			continue;
+		}
 		menuLink.addEventListener("click", () => {
 			if (menuListWrapper.classList.contains("open")) {
 				burger.classList.remove("active");
@@ -1209,6 +1212,19 @@ function initBlogSlider() {
 	}
 }
 
+
+function initNavSubmenu() {
+    const toggles = document.querySelectorAll(".js-submenu-toggle");
+
+    for (const toggle of toggles) {
+        toggle.addEventListener("click", () => {
+            const item = toggle.closest(".main-nav__item-submenu");
+            item.classList.toggle("active");
+            toggle.classList.toggle("active");
+        });
+    }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
 	addedMaskPhone();
 	validationForm();
@@ -1234,6 +1250,7 @@ document.addEventListener("DOMContentLoaded", () => {
 	caseSlider();
 	showArticles();
 	initBlogSlider();
+	initNavSubmenu();
 });
 
 $.validator.addMethod(
